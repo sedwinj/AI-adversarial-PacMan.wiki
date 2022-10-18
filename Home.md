@@ -24,15 +24,15 @@ You can structure your wiki pages in many different sections and styles. The abo
 
 Here include each student presentation:
 
-### Student 1's Full Name - RMIT Student number - GitHub Username
+### Jasdeep Singh Gill - 3845095 - JasdeepSinghGill
 
 [![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/bnMl0d-RcPQ/0.jpg)](https://www.youtube.com/watch?v=bnMl0d-RcPQ)
 
-### Student 2's Full Name - RMIT Student number - GitHub Username
+### Justin Seymour - 3655931 - s3655931
 
 [![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/bnMl0d-RcPQ/0.jpg)](https://www.youtube.com/watch?v=bnMl0d-RcPQ)
 
-### Student 3's Full Name - RMIT Student number - GitHub Username
+### Stephen Jones - 3782699 - sedwinj
 
 [![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/bnMl0d-RcPQ/0.jpg)](https://www.youtube.com/watch?v=bnMl0d-RcPQ)
 
