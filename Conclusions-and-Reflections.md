@@ -1,4 +1,4 @@
-## Challenges  
+## Challenges
 
 ## Conclusions and Learning
 
