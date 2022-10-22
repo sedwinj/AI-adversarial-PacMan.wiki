@@ -150,7 +150,7 @@ The final strategy for the role switching implementation is:
 
 There were some ideas for strategy that were discussed but were ultimately abandoned:
 - A potential optimisation where the defensive agent becomes offensive while the current offensive agent returns home with the food
-    - Was abanadoned due to time constraints
+    - Was abandoned due to time constraints
 - A potential idea where both agents would become offensive if our team was losing by a certain threshold
     - Was abandoned after a discussion where it was decided that this strategy would not make a significant difference
 
@@ -164,13 +164,13 @@ However, the agent was never able to reach past 70% despite a series of revision
 We believe that in order to significantly increase the performance of the agent, there would need to be significant changes to both the offensive and defensive agents.
 
 #### Demo
-![Gif4](gifs/1_2.gif)
+![Gif4](gifs/3.gif)
 
 #### Final testing results: Position - 12/54 | Percentile - 68%
 ![Approach5](images/final_testing_results.png)
 
 #### Strategy Summary
-The performance of this agent is a modest increase from the prelimiary submission.
+The performance of this agent is a modest increase from the preliminary submission.
 Using the same techniques, we could not substantially improve the performance, and it plateaued around 67%.
 Complete changes to the agent logic would need to be done to substantially improve the performance.
 
