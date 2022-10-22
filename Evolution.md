@@ -164,7 +164,7 @@ However, the agent was never able to reach past 70% despite a series of revision
 We believe that in order to significantly increase the performance of the agent, there would need to be significant changes to both the offensive and defensive agents.
 
 #### Demo
-![Gif4](gifs/3.gif)
+![Gif4](gifs/1_2.gif)
 
 #### Final testing results: Position - 12/54 | Percentile - 68%
 ![Approach5](images/final_testing_results.png)
