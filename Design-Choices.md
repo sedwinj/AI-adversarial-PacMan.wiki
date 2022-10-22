@@ -2,7 +2,7 @@
 
 ## Overview
 
-Both agents use the same `ParentAgentInterface` model, which determines whether which role an agent is in. An agent's role determines whether it acts according to the `OffensiveSearchAgent` or `DefensiveSearchAgent` submodel. Both submodels incorporate AI techniques that were implemented to allow the offensive and defensive agents to be realised. A communication class was utilized to allow both agents to communicate to share information, statuses, and observations.
+Both agents use the same `ParentAgentInterface` model, which determines which role an agent is in. An agent's role determines whether it acts according to the `OffensiveSearchAgent` or `DefensiveSearchAgent` submodel. Both submodels incorporate AI techniques that were implemented to allow the offensive and defensive agents to be realised. A communication class was utilized to allow both agents to communicate to share information, statuses, and observations.
 
 There were also several design decisions that were implemented but later reworked or removed. There were also design choices that were considered but never implemented, either due to time constraints, or an expectation that they would not provide meaningful benefits to the agents.
 
@@ -44,7 +44,7 @@ This is accomplished by utilizing a [uniform cost search](AI-Method-2) algorithm
 During it's execution, the offensive agent utilizes a `shouldReturn()` method to determine when it should return to its own territory to deposit the food it currently holds. This method evaluates the current state of the game and returns a boolean value. To avoid being killed while holding a lot of undeposited food, thus wasting the time used to collect this food, the `shouldReturn()` method uses a carrying threshold that, if exceeded, instructs the agent to return to its territory (via pathing to the closest (manhattan distance) food on its side of the board). We determined a value of 20% of the food at the start of the incursion to be a suitable threshold for returning — higher values provided a risk of wasting large amounts of time if eaten, while lower values resulted in poor collection efficiency as the agent would spend a significant amount of its time depositing small amounts of food.
 
 Mathematically the agent will return to its territory to deposit when the following statement is true:
-$$ food\_carrying \geq 0.2 \times food\_remaining + food\_carrying $$
+$$ food\_carrying \geq 0.2 \times (food\_remaining + food\_carrying) $$
 
 The exception to this rule is when a power capsule has recently been eaten. When this occurs, the above return rule will be ignored for the agent's next 20 turns, to take advantage of the time that the ghosts are scared. The agent does not take advantage of the full 40-turn scare timer, to avoid being ambushed by trailing ghosts that have suddenly become a threat again.
 
