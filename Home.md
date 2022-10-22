@@ -23,7 +23,7 @@
 
 ## Justin Seymour - 3655931 - s3655931
 
-[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/bnMl0d-RcPQ/0.jpg)](https://www.youtube.com/watch?v=bnMl0d-RcPQ)
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/fGlJdJDFCOU/0.jpg)](https://www.youtube.com/watch?v=fGlJdJDFCOU)
 
 ## Stephen Jones - 3782699 - sedwinj
 
