@@ -116,7 +116,7 @@ Our defensive agent was implemented using the following strategy:
 - If the enemy pacman eats a power pellet, the agent tries to get eaten as soon as possible (this ensures that the agent can go back to defending as soon as possible).
 
 This is the agent we submitted for the preliminary competition.
-Upon analysis of the performance of the defensive agent in the preliminary competition, it was ultimately decided that the implementation of the defensive agent would not need any modification.
+Upon analysis of the performance of the defensive agent in the preliminary competition, it was ultimately decided that the implementation of the defensive agent would only need slight modification.
 The agent performed extremely well and was able to always properly deal with invading pacmen.
 
 #### Demo
@@ -127,7 +127,7 @@ The agent performed extremely well and was able to always properly deal with inv
 
 #### Strategy Summary
 This approach for the defending agent worked extremely well and was able to place 8th in the preliminary submission.
-We could see no way of improving the performance of the defending agent without completely changing our defending strategy.
+We could see no way of substantially improving the performance of the defending agent without completely changing our defending strategy.
 
 
 ## Combined Agent
