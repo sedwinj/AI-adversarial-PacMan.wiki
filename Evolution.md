@@ -156,10 +156,10 @@ TODO: Discuss performance
 #### Demo
 Gif of role switching?
 
-#### Final testing results: Position - 16/54 | Percentile - 62%
+#### Final testing results: Position - 12/54 | Percentile - 68%
 ![Approach5](images/final_testing_results.png)
 
 #### Strategy Summary
-Sadly, this combined agent could not perform much better than the preliminary submission.
-The techniques applied could not improve the performance of the agents, and the results plateaued around 62%.
+The performance of this agent is a modest increase from the prelimiary submission.
+Using the same techniques, we could not substantially improve the performance, and it plateaued around ~67%.
 
