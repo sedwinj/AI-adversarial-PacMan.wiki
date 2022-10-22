@@ -2,13 +2,45 @@
 
 ## Overview
 
-For a summary of the design choices that were made with our Pacman agents there are a few to point out before explaining them in full detail later on. Out agents are divided into two types which include an `Offensive` and `Defensive` agent. As their name suggests their underlying logic and therefore their actions are completely different to each other. This would include references to the AI Techniques that were implemented to allow our offensive and defensive agents to be realised. Another design choice that will be expanded upon is that we had a communication method to be able to allow both agents to communicate between each other to allow them to alter their behaviour based on the current state of the game.
+Both agents use the same `ParentAgentInterface` model, which determines whether which role an agent is in. An agent's role determines whether it acts according to the `OffensiveSearchAgent` or `DefensiveSearchAgent` submodel. Both submodels incorporate AI techniques that were implemented to allow the offensive and defensive agents to be realised. A communication class was utilized to allow both agents to communicate to share information, statuses, and observations.
 
-Other than an explanation of the agent types and the reason behind them, when it comes to design choices there were also other aspects that need to be mentioned. The first is design choices that we initially implemented but then removed for one reason or another and the second is design choices that we weren't able to implement due to factors like time constraints but were promising enough to be considered for implementing in our agents if times was permitting.
+There were also several design decisions that were implemented but later reworked or removed. There were also design choices that were considered but never implemented, either due to time constraints, or an expectation that they would not provide meaningful benefits to the agents.
 
-## Offensive Agent
+## Parent Agent Interface
+Each of our agents is a `ParentAgentInterface` object, which contains an `OffensiveSearchAgent` and a `DefensiveSearchAgent`. While these submodels are responsible for determining how an agent will behave after assigning itself (or being assigned) a role, the `ParentAgentInterface` itself is responsible for determining which role the agent is currently assigned. Utilizing the `CommClass`, an agent can update its role using not only it's own information, but also information that its teammate recorded during its previous move.
 
-The offensive agent is the most complex agent type that we implemented compared to the defensive agent. The main goal of it was obviously to go into the enemies side and eat food and deposit it to our side to gain points however there were many aspects to how this agent goes about doing so which need to be explained.
+While the game begins with one agent in offensive mode (returning instructions from its `OffensiveSearchAgent`) and one agent in defensive mode (returning instructions from its `DefensiveSearchAgent`), the mode of these agents throughout the game can switch, or even overlap.
+
+For instance, if the offensive agent dies, provided the defensive agent is not actively pursuing an invader, the roles of the two agents will swap. In doing so, offensive pressure can be maintained through most of the game, since an agent that has not just died will always be much closer to the opponent's side of the playing field than an agent that has just respawned.
+
+Additionally, once a significant advantage has been gained (specifically, our team has a point lead equivalent to 45% of the initial food our team can eat), both agents will switch to a defensive role. This strengthens our team's defenses, making it more difficult for an invader to eat food and then return it. If this advantage is lost, whichever agent is is furthest from the closest invader it is pursuing (if both are pursuing), or is not pursuing an invader (if only one is pursing), or is closer to edible food (if neither are pursuing), will become offensive.
+
+Roles are updated every time the game calls the `chooseAction()` method on a `ParentAgentInterface`. This allows the appropriate submodel to be chosen when determining which action to perform. The above role-updating processes have been extracted to the `updateRole()` method.
+
+## Communication Class
+
+Although the agents in the system can be either offensive or defensive as explained above, they aren't always one or the other. At the start of the game, one is offensive and the other is defensive, but as explained, the agents may need to adopt a different configuration as the game progresses. This is where the `CommClass` comes in.
+
+`CommClass` is a singleton class that provides access to a dictionary of dictionaries, in which each agent can store information that can be accessed or updated by the other agent for or as a result of decision-making purposes. Each agent stores the following information in its dictionary:
+
+- **`isOffensive`:** `True` if the agent has an offensive role; `False` if the agent has a defensive role
+- **`agent`:** a reference to the agent
+- **`gameState`:** a reference to the latest game state the agent received
+- **`pos`:** the last known position of the agent.
+- **`pursuing`:** `True` if the agent is pursuing an invader; `False` otherwise
+
+There is an additional metadata dictionary that is treated as read-only after its initialization. This contains useful information about the game that never changes.
+
+## Offensive Submodel
+
+The aim of the offensive submodel is to:
+
+* Eat food from the enemy's side of the board
+* Eventually return to its side of the board to deposit food
+* Avoid being eaten by enemy ghosts while doing the above
+
+While this behavior is simple to convey, designing an agent to follow it — and do so effectively — was significantly more challenging.
+<TODO: continue revising from here>
 
 When the offensive agent is trying to eat food and avoid ghosts we designed it to take into account certain aspects of the current game. So in the `chooseAction` method of the offensive agent stored important information which then allowed the agent to make a decision on which action it took.
 
@@ -26,7 +58,7 @@ where `FC` is equal to the number of food the agent is carrying and `F` equal to
 
 The most important part of our agent is determining where to go. So our main focus is on eating food and so that is where the agent aims to go. The first part of this process is creating the `costGrid`. This is a data structure which is an instance of the `Grid` object from `game.py` and employs the [Uniform Cost Search](AI-Method-2) technique to get a general cost from the agents position to each food in the opposing teams side. From their the `deadEndMap` object which maps the distances from a dead end where an agent can't escape from if cornered by an enemy to entry of that dead end. We used this knowledge of the distances from an opening to a dead end and the positions of enemy agents to judge whether to go into possible dead ends to eat food. So when picking for food to go to and if it is a dead end, if the agent can go into the dead end and come out before the enemy can get to it, then that food position in the dead end is chosen. This design choice leverages the `deadEndMap` so that we only go into dead ends if it is safe else they are ignored and another point is chosen. If the closest food point is not in a dead end or if the closest food point in a dead end is safe to go to then the agent will path to it by using our AI technique of [A\* Search](AI-Method-1). This design choice of choosing food and using the two AI techniques allow the agent to eat food safely and deposit food in a way which minimises risk for the agent to be eaten and potentially losing all the food it has collected.
 
-## Defensive Agent
+## Defensive Submodel
 
 Now that the offensive agent has been discussed, here the defensive agent will be explained. The defensive agent is somewhat simple compared to the offensive agent however there are still a couple of key design choices which made our defensive agent work well and was a key reason to our system getting a good score on the testing server.
 
@@ -41,27 +73,6 @@ Another core part of the defensive agent is the `investigateMissingFood` method.
 If no food was eaten when comparing the previous and the current turns, then the agent can just patrol the area it is defending. The idea of patrolling is justified since no enemy agents are in the defending area since the food isn't being eaten and instead of being in just one place until food is being eaten, it is better to patrol the area which increases the likelihood of eventually coming into contact with an enemy agent. Patrolling in the defensive agent is simply just picking and going to a random food point that we are defending. This also has an advantage especially later in the game since when an enemy gets eaten the food is scattered where they were eaten and so food will eventually pile up around specific areas instead of being spread out like the start of the game. So when the agent patrols to a random food point that food point will most likely be close to most of the other food points making it easier to detect an enemy agent if it spots one.
 
 For the agent to choose between going to food that is being eaten or attacking an enemy that has been spotted, the decision was made to prioritise enemies that have already been seen which will be denoted by the `pursuing` flag. If it is true then the defensive agent will lock onto the nearest enemy agent that it can see. The `Manhattan Distance` was used to determine the closest enemy agent and that agent was then the target of the defensive agent. The decision to choose eating the agent over going to eaten food was to eliminate threats as soon as possible since they could eat a lot of food if they are left unchecked.
-
-## Communication Class
-
-Although the agents in the system can be either offensive or defensive as explained above, they aren't always one or the other. At the start of the game one is offensive and the other is defensive but as the game goes on the agents may have to adopt a new offensive or defensive strategy. That is where the `CommClass` comes in. This design can be justified by the fact that as the game changes, it might not always be necessary for one agent to be offensive and the other defensive and so this class allows the agents before every turn to choose which agent style they will adopt.
-
-When running the actual game, since the communication class required both agents to have access to it, a new class called `ParentAgentInterface` was created which was the class assigned to each agent when the game is run. This class has access to the communication class as well as an instance of the offensive and defensive agent class. The `_gameData` dictionary in the communication class allows the agents to access data which allows the agents to choose whether to go offensive or defensive. Information that is stored in the dictionary is as follows.
-
-- isOffensive: Boolean variable for whether the agent is offensive or not.
-- Agent: A reference to the agent object.
-- Game State: Reference to current game state object.
-- Position: Current position of the agent.
-- Pursuing: Whether the agent is pursuing an enemy agent.
-- Meta Data: Includes the number of food that can be eaten and a winning threshold value which is 45% of the number of food available to be eaten at the start of the game.
-
-From the information above that is stored, when the `chooseAction` method is called in the parent interface class, the information is used to determine whether the action for the agent will be offensive or defensively minded. This design of having a communication class is justified as it allows the class to act as a central hub of knowledge which then allows the agents to determine what type of action to take next.
-
-Since the situation of the game may change, the agent strategy also needs to change. This is done in the method `updateRole` in the parent agent interface class. This method ultimately updates the communication class to determine whether the agent will go offensive or defensive. The conditions that are checked for what the agent does are as follows.
-
-- Any offensive agent is switched to defensive whenever the score of the game is greater than our determined winning threshold. So if we are winning considerably then having both agents on defense would mean that it would be harder for the opponents to eat food since there are two agents defending.
-- In the case of losing, if both agents are defensive then we need to get food and so the agent which is closest to the enemy area will become offensive. However if an agent is pursuing an enemy, then the agent which is not pursuing becomes offensive.
-- If an offensive agent has just been eaten then the defensive agent if not pursuing becomes offensive and the other becomes defensive. This design choice was made since going back from the start to the enemy area takes time and so allowing the defensive agent to become offensive saves time which would result in possibly more food being eaten.
 
 ## Other Design Choices
 
