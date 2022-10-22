@@ -14,7 +14,7 @@ While the game begins with one agent in offensive mode (returning instructions f
 For instance, if the offensive agent dies, provided the defensive agent is not actively pursuing an invader, the roles of the two agents will swap. In doing so, offensive pressure can be maintained through most of the game, since an agent that has not just died will always be much closer to the opponent's side of the playing field than an agent that has just respawned.
 
 ![The red Pacman dies, so the orange pacman becomes offensive](gifs/3.gif)
-*The red Pacman dies, causing the orange Pacman to become offensive in its place. This is an example of role switching.*
+*The red agent dies, causing the orange agent to become offensive in its place. This is an example of role switching.*
 
 Additionally, once a significant advantage has been gained (specifically, our team has a point lead equivalent to 45% of the initial food our team can eat), both agents will switch to a defensive role. This strengthens our team's defenses, making it more difficult for an invader to eat food and then return it. If this advantage is lost, whichever agent is is furthest from the closest invader it is pursuing (if both are pursuing), or is not pursuing an invader (if only one is pursing), or is closer to edible food (if neither are pursuing), will become offensive.
 
