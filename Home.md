@@ -1,10 +1,13 @@
 # RMIT COSC1125/1127 AI'22 Pacman Contest Project
-
+![Pacman_J3sus vs baseline team](gifs/Full%20Game.gif)
 ## Contents
 1. [Home and Introduction]()
-2. [Design Choices (Offense/Defense)](Design-Choices)<br>
-    2.1 [Technique One](AI-Method-1)<br>
+2. [Design Choices (Offense/Defense)](Design-Choices)
+
+    2.1 [Technique One](AI-Method-1)
+
     2.2 [Technique Two](AI-Method-2)
+
 3. [Evolution and Experiments](Evolution)
 4. [Conclusions and Reflections](Conclusions-and-Reflections)
 
