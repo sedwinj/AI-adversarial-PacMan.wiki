@@ -1,5 +1,8 @@
 # RMIT COSC1125/1127 AI'22 Pacman Contest Project
 ![Pacman_J3sus vs baseline team](gifs/Full%20Game.gif)
+
+*Please read this wiki using Google Chrome, because some gifs may not load in other browsers, including other chromium-based browsers.*
+
 ## Contents
 1. [Home and Introduction]()
 2. [Design Choices (Offense/Defense)](Design-Choices)
