@@ -12,7 +12,7 @@
 
 ### Motivation  
 This algorithm was required to allow for both of the agents to be able to find the shortest distance to their target.
-By performing this search each turn, the agents are always finding the fastest way to reach their target.
+By performing this search each turn, it is always assured that each agent is on the shortest path to its target.
 
 [Back to top](#table-of-contents)
 
@@ -33,11 +33,10 @@ The defensive agent uses A\* for all of its pathing.
 When the agent is acting normally, it uses A\* to find its way to a random target position.
 If the agent is investigating food, after food has disappeared, the A\* search is used with *returnDirections* set to true.
 This gives an exact path for the agent to follow towards where the food has disappeared.
-TODO: Explain why we do this
+The reason we do this is in the circumstance where multiple pellets disappear at once - meaning that there are multiple invading pacmen.
+We compare the paths and head towards the closer invader, as there is a better chance of catching the closer invader.
 
-
-The heuristic in the final implementation is based off of the Manhattan distance to the target position.
-TODO: Explain this more
+The heuristic function used for our implemenation estimates the distance to the goal using the Manhattan distance.
 
 
 ### Trade-offs  
@@ -45,21 +44,23 @@ TODO: Explain this more
 #### *Advantages*  
 
 The main advantage of our A\* implementation is that it is an admissible algorithm.
-Because our heuristic function was so simple and was only focused on the shortest distance to the target, it could be ensured that our algorithm that our algorithm was admissible.
-This ensured that our A\* would always return an optimal solution, i.e. the shortest path to the target, as long as a path exists.
+By using the Manhattan distance to the goal as a heuristic function, it is ensured that the calculated path will be the optimal path to the target (assuming a path exists).
+Because A\* will always return the optimal path, it was the clear choice for pathfinding in our code.
 
+Another advantage to A\* is its efficiency compared to similar pathfinding algorithms.
+There is no other admissible algorithm which can return an optimal path, while generating as few nodes as A\* does.
 
 #### *Disadvantages*
 
-One potential disadvantage to the A\* search is its space complexity - $$O(b^d)$$.
+One potential disadvantage to the A\* search is its space complexity - $O(b^d)$.
+Despite A\* being more efficient than similar admissible algorithms, it still expands many nodes to find the optimal path.
 While this was never an issue in this project, as the competition machines had more than enough memory for the complexity of the pacman game.
 The space complexity would need to be taken into account if the game was more complicated or the competition machines were far more memory limited.
 
 Another disadvantage is that the performance of the algorithm is entirely dependent on the quality of the heuristic function.
-The heuristic function used was simple and could therefore be ensured that it was consistent.
+The heuristic function used in our implementation only works based on the Manhattan distance, so it is admissible.
 However, if the heuristic function were to be expanded with more pacman specific criteria, the cost estimation could potentially be inaccurate.
-This would cause the algoriithm to not be admissible - resulting in sub-optimal performance.
-
+This would cause the algorithm to not be admissible - resulting in sub-optimal performance.
 
 [Back to top](#table-of-contents)
 
@@ -70,6 +71,5 @@ This would cause the algoriithm to not be admissible - resulting in sub-optimal 
 If this algorithm were to be improved, it would be done by creating a better heuristic function.
 In the final implementation, most of the agent logic is done before the A\* search function is called - as the function is only focused on finding the shortest path to its target.
 Instead, the code could be written so that some of this logic is instead done within the heuristic function.
-TODO: Expand on this
 
 
