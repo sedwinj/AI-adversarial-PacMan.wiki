@@ -34,7 +34,7 @@ One issue was that the agent would often get eaten by a ghost because it was tra
 Another issue was that due to the agent always returning home whenever a ghost was spotted, it would get stuck on the border - going between its home area and the enemy's.
 
 #### Demo
-![Gif1](gifs/4.gif)
+![Offensive A star Gif](gifs/4.gif)
 
 #### Competition results: Position - 8/60 | Percentile - 60%
 ![Approach2](images/prelim_results.png)
@@ -65,7 +65,7 @@ This approach allowed for a slight improvement to the performance in the testing
 While not a substantial improvement, it still made a big difference in how often the offensive agent was being eaten.
 
 #### Demo
-![Gif2](gifs/1_2.gif)
+![Dead End Map Gif](gifs/1_2.gif)
 
 #### Competition results: Position - 7/39| Percentile - 64%
 ![Approach3](images/deadend_results.png)
@@ -120,7 +120,7 @@ Upon analysis of the performance of the defensive agent in the preliminary compe
 The agent performed extremely well and was able to always properly deal with invading pacmen.
 
 #### Demo
-![Gif3](gifs/1_2.gif)
+![Defensive Gif](gifs/1_2.gif)
 
 #### Competition results: Position - 8/60 | Percentile - 60%
 ![Approach2](images/prelim_results.png)
@@ -164,7 +164,7 @@ However, the agent was never able to reach past 70% despite a series of revision
 We believe that in order to significantly increase the performance of the agent, there would need to be significant changes to both the offensive and defensive agents.
 
 #### Demo
-![Gif4](gifs/3.gif)
+![Role Switching Gif](gifs/3.gif)
 
 #### Final testing results: Position - 12/54 | Percentile - 68%
 ![Approach5](images/final_testing_results.png)
