@@ -1,5 +1,6 @@
 # RMIT COSC1125/1127 AI'22 Pacman Contest Project
-![Pacman_J3sus vs baseline team](gifs/Full%20Game.gif)
+![Pacman_J3sus vs baseline team](gifs/3.gif)
+
 ## Contents
 1. [Home and Introduction]()
 2. [Design Choices (Offense/Defense)](Design-Choices)
@@ -25,7 +26,6 @@
 ## Stephen Jones - 3782699 - sedwinj
 
 [![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/bnMl0d-RcPQ/0.jpg)](https://www.youtube.com/watch?v=bnMl0d-RcPQ)
-
 
 # Team Members
 *(student - student number - GitHub username)*
