@@ -36,7 +36,7 @@ This gives an exact path for the agent to follow towards where the food has disa
 The reason we do this is in the circumstance where multiple pellets disappear at once - meaning that there are multiple invading pacmen.
 We compare the paths and head towards the closer invader, as there is a better chance of catching the closer invader.
 
-The heuristic function used for our implemenation estimates the distance to the goal using the Manhattan distance.
+The heuristic function used for our implementation estimates the distance to the goal using the Manhattan distance.
 
 
 ### Trade-offs  
