@@ -19,7 +19,7 @@
 
 ## Jasdeep Singh Gill - 3845095 - JasdeepSinghGill
 
-[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/bnMl0d-RcPQ/0.jpg)](https://www.youtube.com/watch?v=bnMl0d-RcPQ)
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/1RgKtI8HYMs/0.jpg)](https://www.youtube.com/watch?v=1RgKtI8HYMs)
 
 ## Justin Seymour - 3655931 - s3655931
 
