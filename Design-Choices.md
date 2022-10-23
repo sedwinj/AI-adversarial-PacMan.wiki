@@ -85,9 +85,10 @@ Alternatively, if the agent is in pursuit mode and can see an invader, its targe
 
 Ultimately, the agent will use the [A\* search method](AI-Method-1) to identify the next action to take to bring it closer to its target position.
 
-These actions culminate in two additional emergent behaviors:
+These actions culminate in three additional emergent behaviors:
 1. The defensive agent will path to the nearest invader it sees. If it looses sight of the invader, it will path to where it was previously seen in an attempt to continue pursuing it.
 2. As the defensive agent kills invaders, food will collect where invaders die. Since the agent randomly selects food in its territory when patrolling, it will naturally favor patrolling large clumps of food in its territory.
+3. The defensive agent will attempt to be eaten when it is scared, which makes it become a threat sooner. This behavior is most effective on smaller maps.
 
 ## Other Design Choices
 
