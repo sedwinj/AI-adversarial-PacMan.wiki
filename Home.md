@@ -27,7 +27,7 @@
 
 ## Stephen Jones - 3782699 - sedwinj
 
-[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/bnMl0d-RcPQ/0.jpg)](https://www.youtube.com/watch?v=bnMl0d-RcPQ)
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/Y46cKG6_1uA/0.jpg)](https://www.youtube.com/watch?v=Y46cKG6_1uA)
 
 
 # Team Members
