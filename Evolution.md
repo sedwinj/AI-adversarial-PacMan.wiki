@@ -12,14 +12,14 @@ To implement this, we used our code from Project 2 and modified it to work with 
 
 However, despite several attempts, there was a bug in the Alpha-Beta Search which resulted in recursion errors.
 After some discussion, it was ultimately decided that our time would be better spent implementing a different algorithm.
-We decided this after realising that Alpha-Beta Pruning would be limited by recursion depth, so even if we fixed all of the errors in the code, we would need to implement another algorithm for pathfinding anyway.
-We ultimately decided that the A\* search would be a far better option for pathfinding in this project.
+We decided this after realising that Alpha-Beta Pruning would be limited by recursion depth, so even if we fixed all of the errors in the code, we would need to implement another algorithm for path finding anyway.
+We ultimately decided that the A\* search would be a far better option for path finding in this project.
 
 
 ### Second Approach - A\* Search
 
-Our second approach was to use an A\* search for pathfinding.
-Using A\* for pathfinding, we were able to implement our first attempt at the offensive and defensive agents.
+Our second approach was to use an A\* search for path finding.
+Using A\* for path finding, we were able to implement our first attempt at the offensive and defensive agents.
 For more information on the A\* search click [here](AI-Method-1.md)
 
 Our offensive agent used the following strategy:
@@ -105,7 +105,7 @@ However, this did not seemingly affect the performance of the agent.
 
 ### First Approach - A\* Search
 
-Our initial approach for pathfinding in the defensive agent was to use A\*.
+Our initial approach for path finding in the defensive agent was to use A\*.
 For more information on the A\* search click [here](AI-Method-1.md)
 
 Our defensive agent was implemented using the following strategy:

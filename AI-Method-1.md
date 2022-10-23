@@ -45,9 +45,9 @@ The heuristic function used for our implementation estimates the distance to the
 
 The main advantage of our A\* implementation is that it is an admissible algorithm.
 By using the Manhattan distance to the goal as a heuristic function, it is ensured that the calculated path will be the optimal path to the target (assuming a path exists).
-Because A\* will always return the optimal path, it was the clear choice for pathfinding in our code.
+Because A\* will always return the optimal path, it was the clear choice for path finding in our code.
 
-Another advantage to A\* is its efficiency compared to similar pathfinding algorithms.
+Another advantage to A\* is its efficiency compared to similar path finding algorithms.
 There is no other admissible algorithm which can return an optimal path, while generating as few nodes as A\* does.
 
 #### *Disadvantages*
