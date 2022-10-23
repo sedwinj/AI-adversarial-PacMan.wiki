@@ -15,7 +15,7 @@ While the game begins with one agent in offensive mode (returning instructions f
 For instance, if the offensive agent dies, provided the defensive agent is not actively pursuing an invader, the roles of the two agents will swap. In doing so, offensive pressure can be maintained through most of the game, since an agent that has not just died will always be much closer to the opponent's side of the playing field than an agent that has just respawned.
 
 ![The red Pacman dies, so the orange pacman becomes offensive](gifs/3.gif)
-_The red agent dies, causing the orange agent to become offensive in its place. This is an example of role switching._
+*The red agent dies, causing the orange agent to become offensive in its place. This is an example of role switching.*
 
 Additionally, once a significant advantage has been gained (specifically, our team has a point lead equivalent to 45% of the initial food our team can eat), both agents will switch to a defensive role. This strengthens our team's defenses, making it more difficult for an invader to eat food and then return it. If this advantage is lost, whichever agent is is furthest from the closest invader it is pursuing (if both are pursuing), or is not pursuing an invader (if only one is pursing), or is closer to edible food (if neither are pursuing), will become offensive.
 
@@ -48,7 +48,7 @@ This is accomplished by utilizing a [uniform cost search](AI-Method-2) algorithm
 During it's execution, the offensive agent utilizes a `shouldReturn()` method to determine when it should return to its own territory to deposit the food it currently holds. This method evaluates the current state of the game and returns a boolean value. To avoid being killed while holding a lot of undeposited food, thus wasting the time used to collect this food, the `shouldReturn()` method uses a carrying threshold that, if exceeded, instructs the agent to return to its territory (via pathing to the closest (manhattan distance) food on its side of the board). We determined a value of 20% of the food at the start of the incursion to be a suitable threshold for returning — higher values provided a risk of wasting large amounts of time if eaten, while lower values resulted in poor collection efficiency as the agent would spend a significant amount of its time depositing small amounts of food.
 
 Mathematically the agent will return to its territory to deposit when the following statement is true:
-$food\_carrying \geq 0.2 \times (food\_remaining + food\_carrying)$
+$foodCarrying \geq 0.2 \times (foodRemaining + foodCarrying)$
 
 The exception to this rule is when a power capsule has recently been eaten. When this occurs, the above return rule will be ignored for the agent's next 20 turns, to take advantage of the time that the ghosts are scared. The agent does not take advantage of the full 40-turn scare timer, to avoid being ambushed by trailing ghosts that have suddenly become a threat again.
 
@@ -57,7 +57,7 @@ The most important part of the agent is identifying the best food to path to, an
 We use knowledge of the distances from an opening to a dead end and the positions of enemy agents to judge whether to go into possible dead ends to eat food. If a food's distance from the mouth of a dead end is half of the maze distance from the offensive agent to the closest (maze distance) ghost it sees, that food cannot be safely eaten.
 
 Food is safe to eat if the following statement is true:
-$$ dist_pac_to_ghost > 2 \times food_dist_to_dead_end_mouth $$
+$distPacToGhost > 2 \times foodDistToDeadEndMouth$
 
 This design choice prevents offensive agents from entering a dead end if doing so will result in their death or entrapment, assuming the defensive agent plays perfectly.
 
@@ -77,7 +77,7 @@ The aim of the defensive submodel is to:
 
 Compared to the offensive agent, this behavior was much simpler to create. This agent relies only on the [A\* search](AI-Method-1) AI method. Unlike the offensive agent, the defensive agent maintains a persistent target position that is preserved between calls to its `chooseAction()` method.
 
-Before making any evaluations, the defensive agent determines if it can see an enemy agent that has invaded its territory. If so, it enters _pursuit mode_, setting the internal variable `pursing` to `True`.
+Before making any evaluations, the defensive agent determines if it can see an enemy agent that has invaded its territory. If so, it enters *pursuit mode*, setting the internal variable `pursing` to `True`.
 
 Next, the agent determines if a food pellet in its territory has gone missing since its last observation. If it has, then it must have been eaten by an invader. If the agent is not in pursuit mode, it updates its target position to be this point.
 
@@ -88,7 +88,6 @@ Alternatively, if the agent is in pursuit mode and can see an invader, its targe
 Ultimately, the agent will use the [A\* search method](AI-Method-1) to identify the next action to take to bring it closer to its target position.
 
 These actions culminate in three additional emergent behaviors:
-
 1. The defensive agent will path to the nearest invader it sees. If it looses sight of the invader, it will path to where it was previously seen in an attempt to continue pursuing it.
 2. As the defensive agent kills invaders, food will collect where invaders die. Since the agent randomly selects food in its territory when patrolling, it will naturally favor patrolling large clumps of food in its territory.
 3. The defensive agent will attempt to be eaten when it is scared, which makes it become a threat sooner. This behavior is most effective on smaller maps.
