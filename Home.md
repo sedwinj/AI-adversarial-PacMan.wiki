@@ -14,21 +14,6 @@
 3. [Evolution and Experiments](Evolution)
 4. [Conclusions and Reflections](Conclusions-and-Reflections)
 
-# Youtube individual presentations
-*(student - student number - GitHub username)*
-
-## Jasdeep Singh Gill - 3845095 - JasdeepSinghGill
-
-[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/1RgKtI8HYMs/0.jpg)](https://www.youtube.com/watch?v=1RgKtI8HYMs)
-
-## Justin Seymour - 3655931 - s3655931
-
-[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/fGlJdJDFCOU/0.jpg)](https://www.youtube.com/watch?v=fGlJdJDFCOU)
-
-## Stephen Jones - 3782699 - sedwinj
-
-[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/Y46cKG6_1uA/0.jpg)](https://www.youtube.com/watch?v=Y46cKG6_1uA)
-
 
 # Team Members
 *(student - student number - GitHub username)*
